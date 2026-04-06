@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya University - SRMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header - Fixed at top -->
+    <header>
+        <h1>🏛️ ADITYA UNIVERSITY - SRMS</h1>
+        <p>Student Result Management System</p>
+        <div style="position:absolute; top:20px; right:20px;">
+    <select id="languageSelect" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+    </select>
+</div>
+    </header>
+    
+
+    <!-- Main Content - Takes remaining space -->
+    <main>
+        <!-- Login Selection Screen -->
+        <div id="login-selection" class="card">
+            <h2>🔐 Select Login Type</h2>
+            <div class="button-group">
+                <button onclick="showLoginForm('student')">1. Student Login</button>
+                <button onclick="showLoginForm('parent')">2. Parent Login</button>
+                <button onclick="showLoginForm('employee')">3. Employee Login</button>
+                <button onclick="window.open('https://info.aec.edu.in/aus/', '_blank')">4. Online Payment</button>
+                <button onclick="handleExit()">5. Exit</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Login Form (Hidden by default) -->
+        <div id="login-form-container" class="card hidden">
+            <h2 id="form-title">Login</h2>
+            <form id="login-form">
+                <label for="username">Username (Roll No/ID):</label>
+                <input type="text" id="username" placeholder="e.g., 24B11AI426" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="pass123" required>
+                <div class="button-group">
+                    <button type="submit">Login</button>
+                    <button type="button" onclick="goBack()">Back</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Dynamic User Menu (Hidden by default) -->
+        <div id="menu-container" class="card hidden">
+            <h2 id="menu-title">Menu</h2>
+            <div id="menu-options" class="button-group-vertical">
+                <!-- Options will be injected by JavaScript -->
+            </div>
+            <div class="button-group">
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Content Area (Profile, Marks, etc.) -->
+        <div id="content-area" class="card hidden">
+            <h2 id="content-title">Details</h2>
+            <div id="content-body">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+            <div class="button-group">
+                <button onclick="hideContent()">Back to Menu</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer - Fixed at bottom -->
+    <footer>
+        <div class="footer-links">
+            <a href="#" onclick="goBack(); return false;">Home</a>
+            <span>|</span>
+            <a href="#" onclick="showLoginForm('student'); return false;">Student</a>
+            <span>|</span>
+            <a href="#" onclick="showLoginForm('parent'); return false;">Parent</a>
+            <span>|</span>
+            <a href="#" onclick="showLoginForm('employee'); return false;">Employee</a>
+        </div>
+        <div class="weather">
+            3°C | ☀️ Mostly Sunny
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
